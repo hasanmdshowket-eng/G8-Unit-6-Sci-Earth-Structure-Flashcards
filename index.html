@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Earth Science Flashcard Assessment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Chemical Symbols -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        /* --- THEME: Vivid Earth & Times New Roman --- */
+        :root {
+            --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent-green: #10b981;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --font-main: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            /* Vivid Gradient Background */
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #059669 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Panel */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-col;
+        }
+
+        /* Typography & Inputs */
+        h1, h2, h3, p, input, button {
+            font-family: var(--font-main);
+        }
+
+        .academic-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1.25rem;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+        .academic-input:focus {
+            border-color: var(--primary-light);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #1e3a8a, #2563eb);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-family: var(--font-main);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Flashcard Styling */
+        .flashcard-container {
+            perspective: 1000px;
+            width: 100%;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Earth Diagram Visual (CSS) */
+        .earth-visual {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #4ade80, #1e40af);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        /* Timers */
+        .timer-track {
+            height: 8px;
+            background: #e2e8f0;
+            width: 100%;
+        }
+        .timer-fill {
+            height: 100%;
+            background: var(--accent-green);
+            transition: width 1s linear;
+        }
+        .timer-critical { background: #ef4444; }
+
+        /* Animation */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+
+        @media print { .no-print { display: none; } .glass-panel { box-shadow: none; border: 1px solid #000; } }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- SCREEN 1: LOGIN -->
+    <div id="screen-start" class="glass-panel p-10 flex flex-col items-center justify-center text-center fade-in">
+        <div class="mb-8 border-b-2 border-blue-100 pb-6 w-full">
+            <i class="fas fa-globe-americas text-6xl text-blue-800 mb-4 animate-pulse"></i>
+            <h1 class="text-5xl font-bold text-slate-900 mb-2">Earth Science Mastery</h1>
+            <h2 class="text-2xl text-blue-700">Grade 8 Interactive Flashcard Assessment</h2>
+            <p class="text-gray-500 mt-2 italic">Based on Unit: Earth Structure & Geological Changes</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-left w-full max-w-4xl items-center">
+            <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                <h3 class="font-bold text-blue-900 mb-4 text-xl border-b border-blue-200 pb-2">
+                    <i class="fas fa-clipboard-check mr-2"></i>Exam Rules
+                </h3>
+                <ul class="space-y-3 text-lg text-gray-700">
+                    <li><i class="fas fa-clock text-blue-600 w-6"></i> <strong>Total Time:</strong> 15 Minutes</li>
+                    <li><i class="fas fa-hourglass-half text-blue-600 w-6"></i> <strong>Per Question:</strong> 30 Seconds</li>
+                    <li><i class="fas fa-forward text-blue-600 w-6"></i> <strong>Navigation:</strong> Next Button Only</li>
+                    <li><i class="fas fa-keyboard text-blue-600 w-6"></i> <strong>Format:</strong> Fill-in-the-blank</li>
+                </ul>
+            </div>
+
+            <div class="space-y-6">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-2 text-lg">Student Name</label>
+                    <input type="text" id="studentName" class="academic-input" placeholder="Enter Full Name">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-2 text-lg">Student Number</label>
+                    <input type="text" id="studentID" class="academic-input" placeholder="e.g., 2026-08">
+                </div>
+                <button onclick="startExam()" class="btn w-full py-4 rounded-lg text-xl shadow-xl mt-4">
+                    Start Flashcard Exam <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: EXAM -->
+    <div id="screen-exam" class="glass-panel hidden flex-col">
+        <!-- Top Bar -->
+        <div class="bg-slate-900 text-white p-4 flex justify-between items-center z-10 shadow-md">
+            <div class="flex items-center gap-4">
+                <div class="flex flex-col">
+                    <span class="text-xs text-blue-300 uppercase tracking-widest">Card</span>
+                    <span class="text-2xl font-bold text-white">
+                        <span id="q-current">1</span><span class="text-slate-500 text-lg" id="q-total">/30</span>
+                    </span>
+                </div>
+                <div class="h-8 w-px bg-slate-700 mx-2"></div>
+                <div class="bg-blue-900 px-3 py-1 rounded text-sm font-bold border border-blue-700">
+                    Recall & Apply
+                </div>
+            </div>
+
+            <div class="flex items-center gap-8">
+                <div class="text-right">
+                    <div class="text-[10px] uppercase text-blue-300">Question Timer</div>
+                    <div id="timer-q" class="text-3xl font-mono font-bold text-white">00:30</div>
+                </div>
+                <div class="text-right border-l border-slate-700 pl-6">
+                    <div class="text-[10px] uppercase text-blue-300">Total Time</div>
+                    <div id="timer-global" class="text-xl font-mono text-yellow-400">15:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Bar -->
+        <div class="timer-track">
+            <div id="timer-bar" class="timer-fill w-full"></div>
+        </div>
+
+        <!-- Flashcard Content -->
+        <div class="flex-1 flex flex-col items-center justify-center p-8 bg-slate-50 relative overflow-y-auto">
+            
+            <div class="w-full max-w-3xl">
+                <!-- Question Card -->
+                <div class="flashcard-container">
+                    <div class="flashcard">
+                        <div class="earth-visual"></div>
+                        <h2 id="q-text" class="relative z-10 font-serif text-3xl font-bold text-slate-800">
+                            Loading Question...
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <label class="block text-sm font-bold text-slate-500 uppercase mb-2">Your Answer</label>
+                    <input type="text" id="answer-input" class="academic-input" placeholder="Type answer here..." autocomplete="off">
+                    <p class="text-xs text-gray-400 mt-2 italic">* Spelling checks are lenient. Symbols like $Si$ are optional.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="p-4 bg-white border-t border-gray-200 flex justify-end">
+            <button onclick="nextQuestion()" class="btn py-3 px-10 rounded shadow-lg text-lg flex items-center">
+                Submit & Next <i class="fas fa-chevron-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: REPORT -->
+    <div id="screen-report" class="glass-panel hidden flex-col p-8 overflow-y-auto">
+        <div id="report-content">
+            <!-- Header -->
+            <div class="border-b-4 border-blue-900 pb-6 mb-8 text-center">
+                <h1 class="text-4xl font-bold text-slate-900 uppercase">Grading Report</h1>
+                <p class="text-xl text-gray-600">Earth Science Flashcard Assessment</p>
+                
+                <div class="flex justify-between items-center mt-6 bg-blue-50 p-6 rounded-lg border border-blue-200">
+                    <div class="text-left">
+                        <p class="text-xs text-gray-500 uppercase">Student Name</p>
+                        <p class="text-2xl font-bold text-slate-900" id="rpt-name">-</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500 uppercase">Final Score</p>
+                        <p class="text-5xl font-bold text-blue-900" id="rpt-score">0/0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Strengths -->
+                <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded shadow-sm">
+                    <h4 class="font-bold text-green-800 text-xl mb-2"><i class="fas fa-check-circle mr-2"></i>Strengths</h4>
+                    <p id="txt-strengths" class="text-green-900 leading-relaxed">Analyzing...</p>
+                </div>
+                <!-- Weaknesses -->
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded shadow-sm">
+                    <h4 class="font-bold text-red-800 text-xl mb-2"><i class="fas fa-exclamation-circle mr-2"></i>Areas for Improvement</h4>
+                    <p id="txt-weakness" class="text-red-900 leading-relaxed">Analyzing...</p>
+                </div>
+            </div>
+
+            <!-- Detailed Table (Hidden for layout, used for Word Export) -->
+            <div class="hidden">
+                <table id="export-table"></table>
+            </div>
+
+            <!-- Chart -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm w-full max-w-2xl mx-auto">
+                <h4 class="text-center font-bold text-slate-700 mb-4">Performance Overview</h4>
+                <canvas id="scoreChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex justify-center gap-4 mt-8 no-print pb-8">
+            <button onclick="downloadWord()" class="btn py-4 px-8 rounded shadow-lg bg-blue-900">
+                <i class="fas fa-file-word mr-2"></i> Download Grading Report
+            </button>
+            <button onclick="location.reload()" class="bg-gray-600 text-white py-4 px-8 rounded hover:bg-gray-700 transition font-bold font-serif uppercase">
+                New Exam
+            </button>
+        </div>
+    </div>
+
+    <!-- LOGIC -->
+    <script>
+        // --- DATASET: Parsed from User's CSV ---
+        // I have normalized the data and assigned simple categories for the report
+        const flashcards = [
+            { q: "The Earth is not a perfect sphere but is instead classified as an _____.", a: "oblate spheroid", cat: "Earth Shape" },
+            { q: "What two primary methods do scientists use to study the internal structure of the Earth?", a: "Seismic waves and rock samples", cat: "Scientific Method" },
+            { q: "Identify the three layers of the Earth based on chemical composition.", a: "The crust, the mantle, and the core", cat: "Earth Layers" },
+            { q: "Which specific layer of the Earth is the thinnest?", a: "Oceanic crust", cat: "Earth Layers" },
+            { q: "The continental crust is primarily composed of which rock type?", a: "Granite", cat: "Rock Types" },
+            { q: "The oceanic crust is primarily composed of which rock type?", a: "Basalt", cat: "Rock Types" },
+            { q: "The acronym SIAL refers to which two elements found in the continental crust?", a: "Silicon and aluminium", cat: "Chemistry" },
+            { q: "The acronym SIMA refers to which two elements found in the oceanic crust?", a: "Silicon and magnesium", cat: "Chemistry" },
+            { q: "What is the typical thickness range of the continental crust?", a: "30-70 km", cat: "Earth Layers" },
+            { q: "What is the typical thickness range of the oceanic crust?", a: "6-12 km", cat: "Earth Layers" },
+            { q: "Why does the oceanic crust typically sit lower than the continental crust?", a: "The oceanic crust is denser", cat: "Earth Layers" },
+            { q: "What is the name for the hot molten rock found in the upper mantle?", a: "Magma", cat: "Rock Types" },
+            { q: "What is the primary consequence of magma flow in the upper mantle?", a: "The movement of tectonic plates", cat: "Tectonics" },
+            { q: "The Earth's mantle has a total thickness of approximately _____.", a: "2,900 km", cat: "Earth Layers" },
+            { q: "List the three major elements that compose the Earth's mantle.", a: "Silicon, magnesium, and iron", cat: "Chemistry" },
+            { q: "The Earth's core is composed almost entirely of which two metals?", a: "Iron and nickel", cat: "Chemistry" },
+            { q: "Identify two secondary elements found in the Earth's core besides iron and nickel.", a: "Cobalt and sulphur", cat: "Chemistry" },
+            { q: "Which layer of the Earth exists at a temperature of approximately 2,500 C?", a: "The mantle", cat: "Earth Layers" },
+            { q: "Vast quantities of rocks and sediments are moved across the Earth's surface by moving ice sheets called _____.", a: "glaciers", cat: "Erosion" },
+            { q: "The removal of weathered sediments is known as erosion, while the breakdown of rocks in place is known as _____.", a: "weathering", cat: "Weathering" },
+            { q: "What are the two sub-layers of the Earth's mantle?", a: "The upper mantle and the lower mantle", cat: "Earth Layers" },
+            { q: "Which mechanical layer is described as 'the crust and the most solid part of the mantle'?", a: "Lithosphere", cat: "Earth Layers" },
+            { q: "A flat, low-lying plain formed at the mouth of a river is called a _____.", a: "delta", cat: "Landforms" },
+            { q: "Which climate factors most significantly impact the rate of erosion in an area?", a: "Precipitation, seasonal winds, snowmelt, and hurricanes", cat: "Erosion" },
+            { q: "Canyons are primarily formed by the combined landform processes of _____ and _____.", a: "weathering; erosion", cat: "Erosion" },
+            { q: "The Earth's core reaches a maximum thickness of approximately _____ km.", a: "3,470 km", cat: "Earth Layers" },
+            { q: "What are the main components of the 'hot metal' inner core?", a: "Iron and nickel", cat: "Chemistry" },
+            { q: "What agent of mechanical weathering involves the physical movement of animals or humans?", a: "Living organisms", cat: "Weathering" },
+            { q: "Under what condition does deposition typically occur in water or wind?", a: "When the velocity slows down", cat: "Deposition" },
+            { q: "What is the primary rock type associated with the oceanic crust (SIMA)?", a: "Basalt", cat: "Rock Types" }
+        ];
+
+        // --- STATE ---
+        let currentQ = 0;
+        let userAnswers = new Array(flashcards.length).fill(null);
+        let globalTime = 900; // 15 Minutes
+        let qTime = 0;
+        let globalInt, qInt;
+
+        // --- CORE FUNCTIONS ---
+        function startExam() {
+            const name = document.getElementById('studentName').value;
+            const id = document.getElementById('studentID').value;
+            if(!name || !id) { alert("Please enter Student Name and Number."); return; }
+
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-exam').classList.remove('hidden');
+            document.getElementById('screen-exam').classList.add('flex');
+            
+            document.getElementById('q-total').innerText = "/" + flashcards.length;
+
+            startGlobalTimer();
+            loadQuestion(0);
+        }
+
+        function loadQuestion(index) {
+            currentQ = index;
+            const card = flashcards[index];
+
+            // UI
+            document.getElementById('q-current').innerText = index + 1;
+            document.getElementById('q-text').innerText = card.q;
+            document.getElementById('answer-input').value = ""; // Clear input
+            document.getElementById('answer-input').focus();
+            
+            // Re-render MathJax
+            MathJax.typesetPromise();
+
+            // Timer
+            startQuestionTimer(30); // 30 seconds per card
+        }
+
+        function nextQuestion() {
+            // Save Answer
+            const input = document.getElementById('answer-input');
+            userAnswers[currentQ] = input.value.trim() || "Skipped";
+
+            if(currentQ < flashcards.length - 1) {
+                loadQuestion(currentQ + 1);
+            } else {
+                finishExam();
+            }
+        }
+
+        // --- TIMERS ---
+        function startGlobalTimer() {
+            globalInt = setInterval(() => {
+                globalTime--;
+                const m = Math.floor(globalTime / 60).toString().padStart(2, '0');
+                const s = (globalTime % 60).toString().padStart(2, '0');
+                document.getElementById('timer-global').innerText = `${m}:${s}`;
+                if(globalTime <= 0) finishExam();
+            }, 1000);
+        }
+
+        function startQuestionTimer(duration) {
+            clearInterval(qInt);
+            qTime = duration;
+            const bar = document.getElementById('timer-bar');
+            bar.style.width = '100%';
+            bar.classList.remove('timer-critical');
+
+            document.getElementById('timer-q').innerText = "00:" + duration;
+
+            qInt = setInterval(() => {
+                qTime--;
+                const m = Math.floor(qTime / 60).toString().padStart(2,'0');
+                const s = (qTime % 60).toString().padStart(2,'0');
+                document.getElementById('timer-q').innerText = `${m}:${s}`;
+
+                const pct = (qTime / duration) * 100;
+                bar.style.width = `${pct}%`;
+                if(qTime < 10) bar.classList.add('timer-critical');
+
+                if(qTime <= 0) {
+                    clearInterval(qInt);
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+        function finishExam() {
+            clearInterval(globalInt);
+            clearInterval(qInt);
+            // Save last if pending
+            if(!userAnswers[currentQ]) userAnswers[currentQ] = document.getElementById('answer-input').value.trim() || "Skipped";
+
+            document.getElementById('screen-exam').classList.add('hidden');
+            document.getElementById('screen-report').classList.remove('hidden');
+            document.getElementById('screen-report').classList.add('flex');
+            calculateResults();
+        }
+
+        // --- GRADING ALGORITHM ---
+        function calculateResults() {
+            document.getElementById('rpt-name').innerText = document.getElementById('studentName').value;
+            let score = 0;
+            const catStats = {};
+
+            userAnswers.forEach((ans, i) => {
+                const card = flashcards[i];
+                if(!catStats[card.cat]) catStats[card.cat] = { correct: 0, total: 0 };
+                catStats[card.cat].total++;
+
+                // Fuzzy Grading Logic
+                // 1. Lowercase, 2. Remove punctuation/symbols, 3. Check inclusion
+                const cleanUser = ans.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+                const cleanKey = card.a.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+                
+                // Allow matches if the user answer is contained in key (e.g. "Silicon" in "Silicon and Iron") 
+                // OR key is contained in user (e.g. "Magma flows" includes "Magma")
+                // Threshold: Answer must be at least 3 chars
+                let isCorrect = false;
+                if(cleanUser === cleanKey) isCorrect = true;
+                else if(cleanUser.length > 3 && cleanKey.includes(cleanUser)) isCorrect = true;
+                else if(cleanKey.length > 3 && cleanUser.includes(cleanKey)) isCorrect = true;
+
+                if(isCorrect) {
+                    score++;
+                    catStats[card.cat].correct++;
+                }
+            });
+
+            document.getElementById('rpt-score').innerText = `${score}/${flashcards.length}`;
+
+            // Chart
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(catStats),
+                    datasets: [{
+                        label: 'Correct Answers',
+                        data: Object.values(catStats).map(c => c.correct),
+                        backgroundColor: '#10b981',
+                        borderRadius: 5
+                    }]
+                },
+                options: { scales: { y: { beginAtZero: true } } }
+            });
+
+            // Text Analysis
+            const pct = (score / flashcards.length) * 100;
+            const strEl = document.getElementById('txt-strengths');
+            const wkEl = document.getElementById('txt-weakness');
+
+            if(pct > 80) strEl.innerText = "Outstanding recall of geological terms and chemical compositions.";
+            else if(pct > 60) strEl.innerText = "Solid understanding of core concepts, with some gaps in specific terminology.";
+            else strEl.innerText = "Foundational knowledge is present, but detailed definitions need review.";
+
+            // Find weakest category
+            let weakestCat = "";
+            let minAcc = 100;
+            for(const cat in catStats) {
+                const acc = (catStats[cat].correct / catStats[cat].total) * 100;
+                if(acc < minAcc) { minAcc = acc; weakestCat = cat; }
+            }
+            wkEl.innerText = `Focus review on: ${weakestCat}. Check spelling of chemical elements and layer names.`;
+        }
+
+        // --- EXPORT ---
+        function downloadWord() {
+            const name = document.getElementById('studentName').value;
+            const score = document.getElementById('rpt-score').innerText;
+
+            let rows = '';
+            userAnswers.forEach((ans, i) => {
+                const card = flashcards[i];
+                // Grading Logic Repeat for Table Color
+                const cleanUser = ans.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+                const cleanKey = card.a.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+                let isCorrect = false;
+                if(cleanUser === cleanKey || (cleanUser.length > 3 && cleanKey.includes(cleanUser))) isCorrect = true;
+
+                rows += `
+                    <tr>
+                        <td style="border:1px solid #000; padding:5px;">${i+1}</td>
+                        <td style="border:1px solid #000; padding:5px;">${card.cat}</td>
+                        <td style="border:1px solid #000; padding:5px;">${card.q}</td>
+                        <td style="border:1px solid #000; padding:5px;">${card.a}</td>
+                        <td style="border:1px solid #000; padding:5px; color:${isCorrect?'green':'red'}">${ans}</td>
+                    </tr>`;
+            });
+
+            const html = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Report</title>
+                <style>body{font-family:'Times New Roman';} table{width:100%; border-collapse:collapse;}</style>
+                </head><body>
+                <h1>Earth Science Flashcard Exam</h1>
+                <p><strong>Student:</strong> ${name}</p>
+                <p><strong>Score:</strong> ${score}</p>
+                <table style="margin-top:20px;">
+                    <tr style="background:#eee;"><th>#</th><th>Category</th><th>Question</th><th>Correct Answer</th><th>Student Answer</th></tr>
+                    ${rows}
+                </table></body></html>
+            `;
+
+            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Flashcard_Report_${name}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
